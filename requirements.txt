@@ -1,0 +1,7 @@
+# KittenTTS 2 Web UI — Python 3.12
+# Top-level dependencies pinned to the versions this UI was built and tested with.
+# kittenml brings in the model runtime (torch, onnxruntime, transformers, ...).
+kittenml==0.9.9
+gradio==6.34.0
+numpy==2.5.5
+soundfile==0.14.0

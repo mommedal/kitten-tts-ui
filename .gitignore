@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Model weights and runtime downloads (re-created on first run)
+cache/
+ref/
+
+# Local tooling
+python/
+.gradio/
+flagged/
+
+# Generated audio
+out/
+*.wav
