@@ -18,12 +18,15 @@ backdrop. One page lets you switch between the full **KittenTTS 2 (1.7B)** model
   - Expression tags helper and live tag highlighting
   - `stable` and `expressive` generation presets
   - Built-in reference-clip preview for every voice
+    
 - **KittenTTS 2 Mini (82M ONNX)**
   - 16 languages with per-language voice pickers
   - Adjustable speed slider
   - A few seconds per sentence on CPU
+    
 - **Windows launchers** — `KittenTTS.bat` starts the server minimised, waits for it to answer and
   opens `http://127.0.0.1:7860` in your browser.
+
 - **Self-contained runtime** — the Python environment and model cache live inside the project
   folder; nothing is installed system-wide.
 
