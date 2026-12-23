@@ -5,6 +5,8 @@ layout of KittenML's official demo and restyled with a dark theme, custom CSS an
 backdrop. One page lets you switch between the full **KittenTTS 2 (1.7B)** model and the fast
 **KittenTTS 2 Mini (82M ONNX)** model.
 
+![KittenTTS 2 Web UI](docs/screenshot.png)
+
 ## Features
 
 - **Two models, one UI** — pick the model at the top of the page; the 1.7B model is only loaded
@@ -27,7 +29,7 @@ backdrop. One page lets you switch between the full **KittenTTS 2 (1.7B)** model
 
 ## Requirements
 
-- Windows 10/11
+- Windows 10/11 (the launchers are PowerShell/`.bat`; see [Notes](#notes))
 - Python **3.12** (tested with 3.12.16)
 - Internet access on first run (models are downloaded from Hugging Face into `./cache`)
 - A few GB of free disk space for the model cache (no GPU required)
@@ -37,6 +39,13 @@ backdrop. One page lets you switch between the full **KittenTTS 2 (1.7B)** model
 ```powershell
 git clone https://github.com/mommedal/kitten-tts-ui.git
 cd kitten-tts-ui
+.\setup.ps1     # creates .venv and installs requirements.txt
+.\start.ps1     # opens the UI on http://127.0.0.1:7860
+```
+
+`setup.ps1` uses `py -3.12` when available and falls back to `python`. Prefer doing it by hand?
+
+```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
@@ -74,10 +83,13 @@ kitten-tts-ui/
 ├── theme.py                  # dark theme and custom CSS
 ├── gradio_demo.py            # KittenML's official demo, used for shared UI pieces
 ├── mini_test.py              # small script to try the Mini model from the command line
+├── setup.ps1                 # creates .venv and installs requirements.txt
 ├── start.ps1                 # PowerShell launcher (sets HF_HOME / TORCH_HOME, runs app.py)
 ├── KittenTTS.bat             # double-click launcher: starts server + opens browser
 ├── KittenTTS (Mini first).bat# same, with Mini pre-selected
 ├── requirements.txt          # pinned Python dependencies
+├── docs/
+│   └── screenshot.png        # UI screenshot used in this README
 ├── LICENSE
 └── .gitignore                # excludes .venv, cache, out, python, ref
 ```
@@ -87,6 +99,9 @@ audio), `python/` (local tooling) and `ref/`.
 
 ## Notes
 
+- **Windows only for now.** The launchers (`setup.ps1`, `start.ps1`, the `.bat` files) are written
+  for PowerShell on Windows. The Gradio app itself (`app.py`) is plain Python, so it may run on
+  Linux/macOS with a manual virtual environment, but that path is untested.
 - Generation runs one request at a time on the CPU; expect ~30–50 s per short sentence on the
   1.7B model.
 - Only clone voices you have permission to use.
